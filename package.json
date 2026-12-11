@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-revision-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Revision planner: spread your study hours across subjects in proportion to the work, with the last days kept for revision, by Amer Karim",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
