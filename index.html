@@ -94,7 +94,7 @@ $('btnPlan').onclick = function () {
   r.summary.forEach(function (s) {
     h += '<tr><td>' + s.name + '</td><td>' + s.hours + '</td><td>' + Math.round(s.share * 100) + '%</td><td>' + s.days + '</td></tr>';
   });
-  h += '</table><p class="hint">' + r.studyDays + ' يوم دراسة و ' + r.revisionDays + ' يوم مراجعة، و' + r.totalHours + ' ساعة دراسة في المجموع.</p>';
+  h += '</table><p class="hint">أيام الدراسة: ' + r.studyDays + '، وأيام المراجعة: ' + r.revisionDays + '، وإجمالي ساعات الدراسة: ' + r.totalHours + ' ساعة.</p>';
   $('outPlan').innerHTML = h;
   var d = '';
   r.days.forEach(function (day) {
