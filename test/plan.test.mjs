@@ -68,7 +68,7 @@ test("bad plans are refused with a reason", () => {
   assert.equal(P.plan(subjects, 0, 2).ok, false);
   assert.equal(P.plan(subjects, 10, 0).ok, false);
   assert.equal(P.plan(subjects, 10, 20).ok, false, "more than 16 hours a day is not a plan");
-  assert.match(P.plan([{ name: "A" }, { name: "A" }], 10, 2).reason, /both called A/);
+  assert.match(P.plan([{ name: "A" }, { name: "A" }], 10, 2).reason, /بنفس الاسم: A/);
   assert.equal(P.plan([{ name: "" }], 10, 2).ok, false);
   assert.equal(P.plan(subjects, 10, 2, 0.95).ok, false);
   assert.equal(P.plan(subjects, 1, 2, 0.5).ok, false, "no study days left after revision");

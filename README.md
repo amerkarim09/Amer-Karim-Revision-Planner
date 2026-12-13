@@ -6,6 +6,9 @@ much of each there is, and the time available, and lays out a day-by-day plan.
 
 Live page: <https://amerkarim09.github.io/Amer-Karim-Revision-Planner/>
 
+The page is Arabic throughout: heading, labels, hints, the subject table, the day-by-day plan and
+every refusal message. Numbers stay Latin inside left-to-right spans.
+
 ## What it does
 
 - works out each subject's load as chapters × weight, where weight 1 to 5 is how

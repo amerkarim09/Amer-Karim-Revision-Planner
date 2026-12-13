@@ -16,22 +16,22 @@
 
   // Spread the available hours over the subjects, keeping the last stretch of days free for revision.
   function plan(subjects, days, hoursPerDay, revisionShare) {
-    if (!subjects || !subjects.length) return { ok: false, reason: 'Add at least one subject.' };
-    if (!fin(days) || days < 1) return { ok: false, reason: 'The exam must be at least one day away.' };
-    if (!fin(hoursPerDay) || hoursPerDay <= 0 || hoursPerDay > 16) return { ok: false, reason: 'Hours a day must be between 0 and 16.' };
+    if (!subjects || !subjects.length) return { ok: false, reason: 'أضف مادة واحدة على الأقل.' };
+    if (!fin(days) || days < 1) return { ok: false, reason: 'الامتحان يجب أن يكون بعد يوم واحد على الأقل.' };
+    if (!fin(hoursPerDay) || hoursPerDay <= 0 || hoursPerDay > 16) return { ok: false, reason: 'ساعات اليوم يجب أن تكون بين 0 و 16.' };
     var share = fin(revisionShare) ? revisionShare : 0.2;
-    if (share < 0 || share >= 0.9) return { ok: false, reason: 'The revision share must be between 0 and 0.9.' };
+    if (share < 0 || share >= 0.9) return { ok: false, reason: 'نسبة المراجعة يجب أن تكون بين 0 و 0.9.' };
     var names = {}, i;
     for (i = 0; i < subjects.length; i++) {
       var s = subjects[i];
-      if (!s || typeof s.name !== 'string' || !s.name.trim()) return { ok: false, reason: 'Subject ' + (i + 1) + ' needs a name.' };
-      if (names[s.name.trim()]) return { ok: false, reason: 'Two subjects are both called ' + s.name.trim() + '.' };
+      if (!s || typeof s.name !== 'string' || !s.name.trim()) return { ok: false, reason: 'المادة ' + (i + 1) + ' تحتاج إلى اسم.' };
+      if (names[s.name.trim()]) return { ok: false, reason: 'هناك مادتان بنفس الاسم: ' + s.name.trim() + '.' };
       names[s.name.trim()] = 1;
     }
     var totalDays = Math.floor(days);
     var revisionDays = Math.round(totalDays * share);
     var studyDays = totalDays - revisionDays;
-    if (studyDays < 1) return { ok: false, reason: 'With that few days there is no time left after the revision days.' };
+    if (studyDays < 1) return { ok: false, reason: 'بهذا العدد القليل من الأيام لا يبقى وقت بعد أيام المراجعة.' };
     var totalHours = studyDays * hoursPerDay;
     var loads = subjects.map(load), sum = loads.reduce(function (a, b) { return a + b; }, 0);
 
